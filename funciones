@@ -1,0 +1,68 @@
+# mision_espacial.py
+# Modulo de logica + Programa principal
+
+
+# -- FUNCIONES --------------------------------------------------
+
+def calcular_combustible(distancia, consumo_por_km):
+    """Calcula el combustible necesario segun distancia y consumo."""
+    return distancia * consumo_por_km
+
+
+def configurar_nave(nombre, modelo="Explorador", estado="Optimo"):
+    """Configura la nave con nombre, modelo y estado."""
+    print(f"Nave '{nombre}' configurada | Modelo: {modelo} | Estado: {estado}")
+
+
+def obtener_coordenadas():
+    """Retorna las coordenadas actuales de la nave en el espacio."""
+    x = 142.5
+    y = -87.3
+    z = 310.0
+    return (x, y, z)
+
+
+def registrar_tripulantes(*args):
+    """Registra una cantidad variable de tripulantes a bordo."""
+    print("Tripulantes a bordo:")
+    for tripulante in args:
+        print(f"   - {tripulante}")
+
+
+# -- PROGRAMA PRINCIPAL -----------------------------------------
+
+if __name__ == "__main__":
+
+    print("=" * 45)
+    print("   SISTEMA DE CONTROL - MISION ESPACIAL")
+    print("=" * 45)
+
+    # 1. Configurar la nave usando argumentos por nombre (orden cambiado)
+    print("\nConfigurando nave...")
+    configurar_nave(estado="En Orbita", nombre="Apolo X", modelo="Galactico")
+
+    # 2. Obtener coordenadas y aplicar unpacking
+    print("\nObteniendo coordenadas...")
+    x, y, z = obtener_coordenadas()
+    print(f"   Coordenada X: {x}")
+    print(f"   Coordenada Y: {y}")
+    print(f"   Coordenada Z: {z}")
+
+    # 3. Registrar tripulantes con *args (al menos 4 nombres)
+    print()
+    registrar_tripulantes("Ana Garcia", "Carlos Lopez", "Maria Perez", "Juan Torres", "Lucia Romero")
+
+    # 4. Calcular combustible
+    print("\nCalculando combustible necesario...")
+    combustible = calcular_combustible(distancia=1500, consumo_por_km=0.8)
+    print(f"   Combustible requerido: {combustible} litros")
+
+    print("\n" + "=" * 45)
+    print("   Mision lista para despegar!")
+    print("=" * 45)
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Sec
